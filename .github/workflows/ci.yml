@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+
+  benchmark:
+    # Line-level recall and false alarms against CodeThreat IssueBlot.NET at a pinned commit.
+    runs-on: ubuntu-latest
+    needs: test
+    env:
+      ISSUEBLOT_COMMIT: 06f33f75ec5f3e36594f32e5413d8d4fd64282b0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Fetch IssueBlot.NET (data only, never built or run)
+        run: |
+          git init -q /tmp/IssueBlot.NET
+          git -C /tmp/IssueBlot.NET fetch -q --depth 1 https://github.com/CodeThreat/IssueBlot.NET "$ISSUEBLOT_COMMIT"
+          git -C /tmp/IssueBlot.NET checkout -q FETCH_HEAD
+      - name: Score
+        run: mkdir -p build && python benchmark/issueblot.py /tmp/IssueBlot.NET --json build/issueblot.json --markdown build/issueblot.md
+      - name: Guard against regressions
+        run: |
+          python - <<'PY'
+          import json
+          d = json.load(open("build/issueblot.json"))
+          print(d["detected"], "/", d["marked_issues"], "recall", d["recall"], "safe look-alikes", d["safe_lookalikes"])
+          assert d["recall"] >= 0.75, "recall regressed"
+          assert d["safe_lookalikes"]["flagged"] == 0, "safe look-alikes flagged"
+          PY
+      - if: always()
+        run: cat build/issueblot.md >> "$GITHUB_STEP_SUMMARY"
+
+  action-smoke-test:
+    # Run the published composite action on the vulnerable fixtures without uploading alerts.
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          path: tests/fixtures/vulnerable
+          fail-on: none
+          upload-sarif: "false"
+      - run: python -c "import json; r=json.load(open('razorwire.sarif'))['runs'][0]['results']; print(len(r), 'results'); assert len(r) > 15"

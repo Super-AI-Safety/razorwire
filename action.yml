@@ -1,0 +1,72 @@
+name: razorwire ASP.NET security scan
+description: Build-free static security scan of ASP.NET code (C#, Razor, Web Forms, config) with SARIF upload to GitHub code scanning.
+author: Super-AI-Safety
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  path:
+    description: Directory to scan.
+    default: "."
+  fail-on:
+    description: Fail the step if any finding is at or above this severity (info, low, medium, high, critical, none).
+    default: "high"
+  min-confidence:
+    description: Lowest confidence to report (low, medium, high).
+    default: "medium"
+  baseline:
+    description: Optional baseline file; findings recorded in it are ignored.
+    default: ""
+  online:
+    description: Also check NuGet packages against OSV.dev (sends package names and versions only).
+    default: "false"
+  upload-sarif:
+    description: Upload results to GitHub code scanning (needs security-events write permission).
+    default: "true"
+  sarif-file:
+    description: Where to write the SARIF report.
+    default: "razorwire.sarif"
+
+outputs:
+  sarif-file:
+    description: Path of the SARIF report.
+    value: ${{ inputs.sarif-file }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install razorwire
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        RW_PATH: ${{ inputs.path }}
+        RW_FAIL_ON: ${{ inputs.fail-on }}
+        RW_MIN_CONF: ${{ inputs.min-confidence }}
+        RW_BASELINE: ${{ inputs.baseline }}
+        RW_ONLINE: ${{ inputs.online }}
+        RW_SARIF: ${{ inputs.sarif-file }}
+      run: |
+        extra=()
+        [ -n "$RW_BASELINE" ] && extra+=(--baseline "$RW_BASELINE")
+        [ "$RW_ONLINE" = "true" ] && extra+=(--online)
+        razorwire scan "$RW_PATH" --min-confidence "$RW_MIN_CONF" "${extra[@]}" -f markdown -o razorwire-report.md --fail-on none
+        cat razorwire-report.md >> "$GITHUB_STEP_SUMMARY"
+        set +e
+        razorwire scan "$RW_PATH" --min-confidence "$RW_MIN_CONF" "${extra[@]}" -f sarif -o "$RW_SARIF" --fail-on "$RW_FAIL_ON"
+        echo "exit-code=$?" >> "$GITHUB_OUTPUT"
+    - name: Upload SARIF
+      if: ${{ always() && inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: razorwire
+    - name: Apply fail-on policy
+      shell: bash
+      run: exit ${{ steps.scan.outputs.exit-code }}

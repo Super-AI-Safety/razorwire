@@ -1,0 +1,348 @@
+{
+  "issueblot_commit": "06f33f75ec5f3e36594f32e5413d8d4fd64282b0",
+  "marked_issues": 261,
+  "detected": 204,
+  "recall": 0.782,
+  "safe_lookalikes": {
+    "total": 5,
+    "flagged": 0,
+    "flagged_at": []
+  },
+  "by_class": {
+    "CORS": {
+      "issues": 1,
+      "detected": 1,
+      "missed": []
+    },
+    "Certificate validation disabled": {
+      "issues": 9,
+      "detected": 5,
+      "missed": [
+        "src/NETWCFBlot/Web.config:36",
+        "src/NETWCFBlot/Web.config:43",
+        "src/NETWCFBlot/Web.config:47",
+        "src/NETWebFormsBlot/Web.config:74"
+      ]
+    },
+    "Code / executable injection": {
+      "issues": 1,
+      "detected": 1,
+      "missed": []
+    },
+    "Connection-string injection": {
+      "issues": 3,
+      "detected": 3,
+      "missed": []
+    },
+    "Cookie / header injection": {
+      "issues": 5,
+      "detected": 4,
+      "missed": [
+        "src/NETMVCBlot/Controllers/HomeController.cs:135"
+      ]
+    },
+    "Cross-site scripting": {
+      "issues": 16,
+      "detected": 15,
+      "missed": [
+        "src/CoreMVCBlot/Views/Home/Index.cshtml:19"
+      ]
+    },
+    "Debug / trace / error disclosure": {
+      "issues": 5,
+      "detected": 4,
+      "missed": [
+        "src/NETWCFBlot/Web.config:58"
+      ]
+    },
+    "ECB mode": {
+      "issues": 8,
+      "detected": 4,
+      "missed": [
+        "src/NETStandaloneBlot/Cryptography/InsecureECB1.cs:20",
+        "src/NETStandaloneBlot/Cryptography/InsecureECB1.cs:30",
+        "src/NETStandaloneBlot/Cryptography/InsecureECB1.cs:40",
+        "src/NETStandaloneBlot/Cryptography/InsecureECB1.cs:44"
+      ]
+    },
+    "Hard-coded / empty credentials": {
+      "issues": 11,
+      "detected": 6,
+      "missed": [
+        "src/NETWebFormsBlot/Web.config:54",
+        "src/NETWebFormsBlot/Web.config:57",
+        "src/NETWebFormsBlot/Web.config:124",
+        "src/NETWebFormsBlot/Web.config:171",
+        "src/NETWebFormsBlot/Web.config:193"
+      ]
+    },
+    "Hardening switches (ASP.NET / IIS / WCF)": {
+      "issues": 23,
+      "detected": 23,
+      "missed": []
+    },
+    "Insecure LDAP bind": {
+      "issues": 2,
+      "detected": 2,
+      "missed": []
+    },
+    "Insecure cookie flags": {
+      "issues": 9,
+      "detected": 8,
+      "missed": [
+        "src/NETMVCBlot/Controllers/HomeController.cs:140"
+      ]
+    },
+    "Insecure deserialization": {
+      "issues": 4,
+      "detected": 2,
+      "missed": [
+        "src/NETStandaloneBlot/Other/InsecureDeserBinary1.cs:21",
+        "src/NETStandaloneBlot/Other/InsecureDeserXML1.cs:22"
+      ]
+    },
+    "Insecure randomness": {
+      "issues": 1,
+      "detected": 1,
+      "missed": []
+    },
+    "LDAP injection": {
+      "issues": 12,
+      "detected": 12,
+      "missed": []
+    },
+    "Legacy password storage": {
+      "issues": 3,
+      "detected": 1,
+      "missed": [
+        "src/NETWebFormsBlot/Web.config:181",
+        "src/NETWebFormsBlot/Web.config:185"
+      ]
+    },
+    "Log injection": {
+      "issues": 3,
+      "detected": 3,
+      "missed": []
+    },
+    "OS command injection": {
+      "issues": 14,
+      "detected": 12,
+      "missed": [
+        "src/NETMVCBlot/Controllers/SimpleWebSocketHandler.cs:42",
+        "src/NETMVCBlot/Controllers/StreamWriterRelatedCasesController.cs:67"
+      ]
+    },
+    "Open redirect": {
+      "issues": 6,
+      "detected": 3,
+      "missed": [
+        "src/CoreMVCBlot/Controllers/HomeController.cs:99",
+        "src/CoreMVCBlot/Controllers/HomeController.cs:105",
+        "src/CoreMVCBlot/Controllers/HomeController.cs:109"
+      ]
+    },
+    "Path traversal": {
+      "issues": 14,
+      "detected": 14,
+      "missed": []
+    },
+    "RSA PKCS#1 v1.5 padding": {
+      "issues": 1,
+      "detected": 1,
+      "missed": []
+    },
+    "ReDoS": {
+      "issues": 6,
+      "detected": 6,
+      "missed": []
+    },
+    "Request validation disabled": {
+      "issues": 3,
+      "detected": 3,
+      "missed": []
+    },
+    "SQL injection": {
+      "issues": 41,
+      "detected": 29,
+      "missed": [
+        "src/NETStandaloneBlot/Injection/SQLInjection1.cs:40",
+        "src/NETStandaloneBlot/Injection/SQLInjection1.cs:51",
+        "src/NETStandaloneBlot/Injection/SQLInjection11.cs:18",
+        "src/NETStandaloneBlot/Injection/SQLInjection5.cs:18",
+        "src/NETStandaloneBlot/Injection/SQLInjection5.cs:37",
+        "src/NETStandaloneBlot/Injection/SQLInjection5.cs:54",
+        "src/NETStandaloneBlot/Injection/SQLInjection5.cs:57",
+        "src/NETStandaloneBlot/Migrations/StudentsDBv1.cs:15",
+        "src/NETStandaloneBlot/Migrations/StudentsDBv1.cs:19",
+        "src/NETStandaloneBlot/Migrations/StudentsDBv1.cs:30",
+        "src/NETStandaloneBlot/Migrations/StudentsDBv1.cs:37",
+        "src/NETStandaloneBlot/Migrations/StudentsDBv1.cs:40"
+      ]
+    },
+    "SSRF / network target injection": {
+      "issues": 14,
+      "detected": 13,
+      "missed": [
+        "src/NETStandaloneBlot/Injection/NetworkConnectionIdentifierInjection2.cs:18"
+      ]
+    },
+    "Small RSA key": {
+      "issues": 1,
+      "detected": 1,
+      "missed": []
+    },
+    "Unrestricted upload": {
+      "issues": 9,
+      "detected": 5,
+      "missed": [
+        "src/CoreMVCBlot/Controllers/HomeController.cs:69",
+        "src/NETMVCBlot/Controllers/StreamWriterRelatedCasesController.cs:58",
+        "src/NETWebFormsBlot/HttpFileCase.aspx.cs:39",
+        "src/NETWebFormsBlot/Upload.aspx.cs:46"
+      ]
+    },
+    "Unsafe reflection": {
+      "issues": 3,
+      "detected": 1,
+      "missed": [
+        "src/NETStandaloneBlot/Other/InsecureReflection1.cs:16",
+        "src/NETStandaloneBlot/Other/InsecureReflection1.cs:25"
+      ]
+    },
+    "User-chosen algorithm": {
+      "issues": 1,
+      "detected": 1,
+      "missed": []
+    },
+    "ViewState MAC disabled": {
+      "issues": 2,
+      "detected": 2,
+      "missed": []
+    },
+    "ViewState not encrypted": {
+      "issues": 2,
+      "detected": 2,
+      "missed": []
+    },
+    "WCF security disabled": {
+      "issues": 4,
+      "detected": 4,
+      "missed": []
+    },
+    "Weak PBKDF2": {
+      "issues": 4,
+      "detected": 3,
+      "missed": [
+        "src/NETStandaloneBlot/Cryptography/InsecurePBEWorkFactor1.cs:15"
+      ]
+    },
+    "Weak hash": {
+      "issues": 10,
+      "detected": 4,
+      "missed": [
+        "src/CoreStandaloneBlot/Cryptography/InsecurePBEWorkFactor1.cs:17",
+        "src/CoreStandaloneBlot/Cryptography/InsecurePBEWorkFactor1.cs:25",
+        "src/NETStandaloneBlot/Cryptography/InsecureHash1.cs:30",
+        "src/NETStandaloneBlot/Cryptography/InsecureHash1.cs:34",
+        "src/NETStandaloneBlot/Cryptography/InsecureHash1.cs:39",
+        "src/NETStandaloneBlot/Cryptography/InsecureHash1.cs:43"
+      ]
+    },
+    "Weak password / lockout policy": {
+      "issues": 6,
+      "detected": 4,
+      "missed": [
+        "src/NETMVCBlot/App_Start/IdentityConfig.cs:59",
+        "src/NETMVCBlot/App_Start/IdentityConfig.cs:63"
+      ]
+    },
+    "XPath injection": {
+      "issues": 1,
+      "detected": 1,
+      "missed": []
+    },
+    "XXE": {
+      "issues": 3,
+      "detected": 0,
+      "missed": [
+        "src/NETStandaloneBlot/Injection/XPathInjection1.cs:18",
+        "src/NETStandaloneBlot/Other/XXE1.cs:15",
+        "src/NETWebFormsBlot/Web.config:32"
+      ]
+    }
+  },
+  "bulk_files": {
+    "OS command injection": {
+      "issues": 2583,
+      "detected": 2583
+    },
+    "Path traversal": {
+      "issues": 2591,
+      "detected": 2591
+    },
+    "SQL injection": {
+      "issues": 1506,
+      "detected": 1506
+    }
+  },
+  "out_of_scope_markers": {
+    "UnsafeDatabaseResourceRelease": 13,
+    "MaliciousAPIUsage": 9,
+    "SensitiveInformationExposure": 9,
+    "PotentialUnsafeDecoding": 8,
+    "UnsafeStreamResourceRelease": 5,
+    "InsecureDirectObjectReference": 4,
+    "Insecure Elmah Using": 4,
+    "Incomplete Role Protection": 2,
+    "InsecureBasicAuthentication": 2,
+    "InsecureSymmetricEncryptionMode-CBC": 2,
+    "InsecureDatabaseAdministrativeMechanism": 2,
+    "InsecureLogging-SystemOutputStream": 2,
+    "InsecureSerialization-Delegate": 2,
+    "RegistryManipulation": 2,
+    "RemoteClientSideCodeInjection": 2,
+    "HTTPParameterOverloading": 2,
+    "InsecureSessionTimeout": 2,
+    "LinkPoisoning": 1,
+    "Using Persistent Cookie": 1,
+    "MVCViewCodeInjection": 1,
+    "PossiblyInsecureUseofX-Forwarded-For": 1,
+    "Insecure Hidden Field": 1,
+    "InadequateAuthorizationMechanism": 1,
+    "Overly Broad Path": 1,
+    "Overly Broad Domain": 1,
+    "ExposingUnmaskedSensitiveData": 1,
+    "MassAssignment": 1,
+    "OftenMisused_Authentication": 1,
+    "InsecureSymmetricEncryptionMode-CB": 1,
+    "GenericExceptionCatchBlock": 1,
+    "CatchingNullReferenceException": 1,
+    "HTTP Parameter Pollution": 1,
+    "JSONInjection": 1,
+    "XMLInjection": 1,
+    "IncorrectCalltoEqualswithNull": 1,
+    "InadequateDeserializationValidation": 1,
+    "InsecureNativeCodeInteraction": 1,
+    "LackofEqualsImplementation": 1,
+    "LackOfSerializableAnnotation": 1,
+    "UseOfManualGarbageCollect": 1,
+    "Misuse SMS-Related Operation": 1,
+    "IntegerOverflow": 1,
+    "PossibleDivideByZero": 1,
+    "ResourceDenialofService": 1,
+    "Unsafe Communication With Database": 1,
+    "WritablePublicStaticFields": 1,
+    "WCFDirectoryListing": 1,
+    "InsecureX-XSS-ProtectionConfiguration": 1,
+    "": 1,
+    "InsecureSuppressAuditFailureDirective": 1,
+    "InsecureRoleManager": 1,
+    "UnsafeImpersonation": 1,
+    "MissingFail-SafeErrorHandling": 1,
+    "InsecureNetworkTimeout": 1,
+    "InsecureDocumentationProtocolDirective": 1,
+    "WCFPossibleUnsafeDiagnostics": 1
+  },
+  "total_findings": 6968,
+  "files_scanned": 291
+}
